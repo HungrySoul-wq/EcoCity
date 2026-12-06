@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+
+set -u
+
+RUN_TESTS=0
+
+while read -r LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA; do
+    case "$REMOTE_REF" in
+        refs/heads/develop|refs/heads/main)
+            RUN_TESTS=1
+            ;;
+    esac
+done
+
+if [ "$RUN_TESTS" -eq 0 ]; then
+    exit 0
+fi
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+PROJECT_DIR="$REPO_ROOT/ecocity"
+PHP_BIN="${ECOCITY_PHP:-D:/OSPanel/modules/PHP-8.4/php.exe}"
+
+if [ ! -d "$PROJECT_DIR" ]; then
+    echo "ERROR: Laravel directory not found: $PROJECT_DIR"
+    exit 1
+fi
+
+if [ ! -f "$PROJECT_DIR/artisan" ]; then
+    echo "ERROR: artisan file not found."
+    exit 1
+fi
+
+if [ ! -f "$PHP_BIN" ]; then
+    echo "ERROR: PHP executable not found: $PHP_BIN"
+    exit 1
+fi
+
+echo "EcoCity: running tests before push to develop/main..."
+
+cd "$PROJECT_DIR" || exit 1
+
+"$PHP_BIN" artisan test
+RESULT=$?
+
+if [ "$RESULT" -ne 0 ]; then
+    echo "ERROR: tests failed. Push rejected."
+    exit "$RESULT"
+fi
+
+echo "EcoCity: tests passed. Push allowed."
+exit 0

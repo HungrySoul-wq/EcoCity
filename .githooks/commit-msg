@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+set -u
+
+COMMIT_FILE="$1"
+FIRST_LINE=$(head -n 1 "$COMMIT_FILE" | tr -d '\r')
+
+if [[ "$FIRST_LINE" =~ ^Merge[[:space:]] ]]; then
+    exit 0
+fi
+
+if [[ "$FIRST_LINE" =~ ^Revert[[:space:]] ]]; then
+    exit 0
+fi
+
+PATTERN='^(feat|fix|test|refactor|docs|style|perf|chore|build)\((auth|teams|invites|events|registrations|waitlist|notifications|audit|reports|db|site)(!)?\): .+'
+
+if ! [[ "$FIRST_LINE" =~ $PATTERN ]]; then
+    echo "ERROR: invalid Conventional Commit message."
+    echo "Format: type(scope): description"
+    echo "Example: feat(auth): add user registration"
+    exit 1
+fi
+
+LENGTH=$(printf '%s' "$FIRST_LINE" | wc -m | tr -d ' ')
+
+if [ "$LENGTH" -gt 72 ]; then
+    echo "ERROR: first line exceeds 72 characters ($LENGTH)."
+    exit 1
+fi
+
+if [[ "$FIRST_LINE" == *. ]]; then
+    echo "ERROR: description must not end with a period."
+    exit 1
+fi
+
+DESCRIPTION="${FIRST_LINE#*: }"
+
+case "${DESCRIPTION,,}" in
+    update|updates|changes|fix|test|wip|tmp|обновление|обновить|исправления|тест|временный\ коммит)
+        echo "ERROR: commit description is too generic or forbidden."
+        exit 1
+        ;;
+esac
+
+echo "EcoCity: commit message is valid."
+exit 0

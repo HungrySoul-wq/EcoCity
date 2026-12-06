@@ -1,0 +1,40 @@
+# Environment and secrets
+/.env
+/.env.*
+!/.env.example
+/ecocity/.env
+/ecocity/.env.*
+!/ecocity/.env.example
+
+# Laravel dependencies and generated files
+/ecocity/vendor/
+/ecocity/node_modules/
+/ecocity/public/build/
+/ecocity/public/hot
+/ecocity/public/storage
+/ecocity/storage/*.key
+/ecocity/storage/logs/
+/ecocity/storage/framework/
+/ecocity/bootstrap/cache/*.php
+
+# Test and tool caches
+/ecocity/.phpunit.cache/
+/ecocity/.phpunit.result.cache
+/ecocity/.phpactor.json
+/ecocity/.phpunit-watcher.yml
+
+# IDE and operating system
+/.idea/
+/.vscode/
+/.fleet/
+/.nova/
+/.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files and logs
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
