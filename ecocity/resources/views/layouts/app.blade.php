@@ -29,8 +29,9 @@
             <a href="{{ route('events.index') }}" class="nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}">Мероприятия</a>
             <a href="{{ route('volunteer.form') }}" class="nav-link {{ request()->routeIs('volunteer.*') ? 'active' : '' }}">Стать волонтёром</a>
 
+            <a href="{{ route('teams.index') }}" class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}">Команды</a>
+
             @auth
-                <a href="{{ route('teams.index') }}" class="nav-link {{ request()->routeIs('teams.*') ? 'active' : '' }}">Команды</a>
                 @php
                     $unreadCount = auth()->user()->notificationsList()->whereNull('read_at')->count();
                 @endphp

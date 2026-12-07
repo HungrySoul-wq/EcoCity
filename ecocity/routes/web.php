@@ -53,10 +53,8 @@ Route::middleware('auth')->group(function (): void {
     Route::match(['post', 'patch'], '/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
 
     // Teams, join requests, invitations
-    Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
     Route::get('/teams/new', [TeamController::class, 'create'])->name('teams.create');
     Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
-    Route::get('/teams/{team}', [TeamController::class, 'show'])->name('teams.show');
     Route::get('/teams/{team}/edit', [TeamController::class, 'edit'])->name('teams.edit');
     Route::put('/teams/{team}', [TeamController::class, 'update'])->name('teams.update');
     Route::patch('/teams/{team}/disband', [TeamController::class, 'disband'])->name('teams.disband');
@@ -111,3 +109,7 @@ Route::middleware(['auth', 'admin'])->group(function (): void {
 // Public Events Catalog & Detail (wildcard after /events/new!)
 Route::get('/events', [EventController::class, 'index'])->name('events.index');
 Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+
+// Public Teams Directory
+Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
+Route::get('/teams/{team}', [TeamController::class, 'show'])->name('teams.show');
