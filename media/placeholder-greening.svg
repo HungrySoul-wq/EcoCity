@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="Озеленение территорий">
+  <rect width="400" height="225" fill="#E9F8EF"/>
+  <circle cx="345" cy="46" r="34" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="62" cy="182" r="46" fill="#FFFFFF" opacity="0.55"/>
+  <path d="M200 58 L142 146 H178 L132 192 H268 L222 146 H258 Z" fill="#259B63"/>
+  <rect x="24" y="178" width="352" height="30" rx="8" fill="#FFFFFF" opacity="0.94"/>
+  <text x="200" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#112A1E">Озеленение территорий</text>
+</svg>

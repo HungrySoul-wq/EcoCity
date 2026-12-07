@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="Очистка берегов водоёмов">
+  <rect width="400" height="225" fill="#E0F4F8"/>
+  <circle cx="345" cy="46" r="34" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="62" cy="182" r="46" fill="#FFFFFF" opacity="0.55"/>
+  <path d="M70 135 Q135 102 200 135 T330 135 L330 195 L70 195 Z" fill="#0E7490"/>
+  <rect x="24" y="178" width="352" height="30" rx="8" fill="#FFFFFF" opacity="0.94"/>
+  <text x="200" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#112A1E">Очистка берегов водоёмов</text>
+</svg>

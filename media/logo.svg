@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" width="210" height="44" role="img" aria-label="EcoCity">
+  <rect x="0" y="2" width="40" height="40" rx="10" fill="#16794C"/>
+  <path d="M20 9C13 13 10 21 13 28C16 33 23 34 28 30C32 26 31 16 20 9Z" fill="#FFFFFF"/>
+  <path d="M20 14V31M20 22L25 18M20 26L15 22" stroke="#16794C" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="50" y="30" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" fill="#112A1E">Eco<tspan fill="#16794C">City</tspan></text>
+</svg>

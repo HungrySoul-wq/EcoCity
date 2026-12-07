@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="Экологическое движение EcoCity">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EBF7F0"/>
+      <stop offset="100%" stop-color="#D5EFE0"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16794C"/>
+      <stop offset="100%" stop-color="#259B63"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="460" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="660" cy="96" r="52" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="660" cy="96" r="32" fill="#A7E3C1"/>
+  <path d="M0 320 Q 240 245 480 315 T 800 285 L 800 460 L 0 460 Z" fill="#52B788" opacity="0.45"/>
+  <path d="M0 355 Q 310 285 600 345 T 800 325 L 800 460 L 0 460 Z" fill="url(#hillFront)"/>
+  <g transform="translate(120, 215)">
+    <rect x="22" y="72" width="8" height="44" rx="3" fill="#3F2E21"/>
+    <circle cx="26" cy="52" r="34" fill="#16794C"/>
+    <circle cx="12" cy="62" r="22" fill="#259B63"/>
+    <circle cx="40" cy="62" r="22" fill="#40916C"/>
+  </g>
+  <g transform="translate(615, 220)">
+    <rect x="20" y="68" width="8" height="42" rx="3" fill="#3F2E21"/>
+    <circle cx="24" cy="48" r="32" fill="#115E3B"/>
+    <circle cx="38" cy="58" r="20" fill="#259B63"/>
+  </g>
+  <rect x="305" y="130" width="190" height="190" rx="95" fill="#FFFFFF" stroke="#95D5B2" stroke-width="6"/>
+  <path d="M400 172 C362 197 348 234 366 266 C380 291 417 295 438 274 C457 253 451 205 400 172 Z" fill="#16794C"/>
+  <path d="M400 190 V276 M400 226 L424 207 M400 248 L376 229" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+</svg>
