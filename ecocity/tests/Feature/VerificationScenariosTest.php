@@ -26,7 +26,7 @@ class VerificationScenariosTest extends TestCase
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
         $this->assertStringContainsString("script-src 'self'", (string) $response->headers->get('Content-Security-Policy'));
-        $response->assertSee('занято 12, свободно 8');
+        $response->assertSee('12 / 25')->assertSee('свободно мест: 13');
         $response->assertDontSee('Озеленение школьного двора');
 
         // Public pages, sitemap, robots
