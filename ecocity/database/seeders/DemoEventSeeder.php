@@ -68,7 +68,7 @@ class DemoEventSeeder extends Seeder
             'created_by' => $admin->id,
             'updated_by' => $admin->id,
         ]);
-        $e1->status = EventStatus::Draft;
+        $e1->status = EventStatus::RegistrationOpen;
         $e1->save();
         EventStatusHistory::create(['event_id' => $e1->id, 'actor_id' => $admin->id, 'from_status' => null, 'to_status' => 'draft', 'comment' => 'Создание черновика']);
 

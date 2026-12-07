@@ -32,7 +32,7 @@ class EventController extends Controller
 
         $directionSlug = (string) $request->query('direction', '');
         $statusFilter = (string) $request->query('status', '');
-        $period = (string) $request->query('period', 'upcoming');
+        $period = (string) $request->query('period', 'all');
         $search = trim((string) $request->query('q', ''));
         $sort = (string) $request->query('sort', 'date_asc');
 
