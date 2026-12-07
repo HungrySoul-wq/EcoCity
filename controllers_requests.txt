@@ -1,0 +1,45 @@
+﻿========== ALL FORM REQUESTS ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Auth\LoginRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Auth\RegisterRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Auth\UpdatePasswordRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Auth\UpdateProfileRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\CancelEventRegistrationRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\ChangeEventStatusRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\ExcludeTeamFromEventRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\RegisterTeamForEventRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\StoreEventAttendanceRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\StoreEventRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Event\UpdateEventRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\RemoveTeamMemberRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\ReviewTeamJoinRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\StoreTeamInvitationRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\StoreTeamJoinRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\StoreTeamRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\TransferCaptainRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Team\UpdateTeamRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\User\BlockUserRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Volunteer\ApproveVolunteerApplicationRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Volunteer\RejectVolunteerApplicationRequest.php ==========
+
+========== D:\EcoCity\ecocity\app\Http\Requests\Volunteer\StoreVolunteerApplicationRequest.php ==========

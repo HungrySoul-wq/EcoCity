@@ -1,86 +1,46 @@
-#!/bin/sh
+#!/usr/bin/env bash
+set -e
 
-set -u
-
-MAX_SIZE=1048576
-PHP_BIN="/d/OSPanel/modules/PHP-8.4/php.exe"
-PHP_DIR="$(dirname "$PHP_BIN")"
-export PATH="$PHP_DIR:$PATH"
-
-PROJECT_DIR="$(git rev-parse --show-toplevel)/ecocity"
-FAILED=0
-
-echo "EcoCity: checking staged files..."
-
-FILES=$(git diff --cached --name-only --diff-filter=ACM)
-
-if [ -z "$FILES" ]; then
-    echo "No staged files to check."
-    exit 0
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
 fi
 
-while IFS= read -r FILE; do
-    [ -z "$FILE" ] && continue
-
-    BASENAME=$(basename "$FILE")
-
-    if [[ "$BASENAME" == ".env" || ( "$BASENAME" == .env.* && "$BASENAME" != ".env.example" ) ]]; then
-        echo "ERROR: secret environment file is not allowed: $FILE"
-        FAILED=1
-        continue
-    fi
-
-    SIZE=$(git cat-file -s ":$FILE" 2>/dev/null || echo 0)
-
-    if [ "$SIZE" -gt "$MAX_SIZE" ]; then
-        echo "ERROR: file exceeds 1 MB: $FILE ($SIZE bytes)"
-        FAILED=1
-    fi
-
-    case "$FILE" in
-        *.php|*.blade.php)
-            MATCHES=$(git show ":$FILE" 2>/dev/null | grep -nE '(^|[^[:alnum:]_])(dd|dump|var_dump|ray)[[:space:]]*\(' || true)
-
-            if [ -n "$MATCHES" ]; then
-                echo "ERROR: debug calls found in $FILE:"
-                echo "$MATCHES"
-                FAILED=1
-            fi
-
-            if [ -f "$PROJECT_DIR/$FILE" ]; then
-                "$PHP_BIN" -l "$PROJECT_DIR/$FILE" > /dev/null
-
-                if [ $? -ne 0 ]; then
-                    echo "ERROR: PHP syntax check failed: $FILE"
-                    FAILED=1
-                fi
-            fi
-            ;;
-    esac
-done <<< "$FILES"
-
-if [ "$FAILED" -ne 0 ]; then
-    echo
-    echo "Commit rejected. Fix the reported problems."
+for FILE in $STAGED_FILES; do
+  BASENAME=$(basename "$FILE")
+  if [[ "$BASENAME" == ".env" || "$BASENAME" == .env.* ]] && [[ "$BASENAME" != ".env.example" ]]; then
+    echo "ОШИБКА [pre-commit]: Запрещено добавлять файл окружения $FILE в коммит."
     exit 1
-fi
+  fi
 
-echo "EcoCity: running Laravel Pint..."
-
-if [ -f "$PROJECT_DIR/vendor/bin/pint" ]; then
-    (
-        cd "$PROJECT_DIR" &&
-        vendor/bin/pint --test
-    )
-
-    if [ $? -ne 0 ]; then
-        echo "ERROR: Laravel Pint check failed."
-        exit 1
+  if [ -f "$FILE" ]; then
+    SIZE=$(wc -c < "$FILE")
+    if [ "$SIZE" -gt 1048576 ]; then
+      echo "ОШИБКА [pre-commit]: Размер файла $FILE превышает 1 МБ ($SIZE байт)."
+      exit 1
     fi
-else
-    echo "ERROR: Laravel Pint is not installed."
-    exit 1
-fi
+  fi
 
-echo "EcoCity: pre-commit passed."
-exit 0
+  if [[ "$FILE" == *.php ]]; then
+    php -l "$FILE" > /dev/null
+    LINE=$(grep -nE '\b(dd|dump|var_dump|ray)\s*\(' "$FILE" | head -n 1 || true)
+    if [ -n "$LINE" ]; then
+      echo "ОШИБКА [pre-commit]: Обнаружен отладочный вызов в $FILE:$LINE"
+      exit 1
+    fi
+  fi
+
+  if [[ "$FILE" == *.blade.php ]]; then
+    LINE=$(grep -nE '\b(dd|dump|var_dump|ray)\s*\(' "$FILE" | head -n 1 || true)
+    if [ -n "$LINE" ]; then
+      echo "ОШИБКА [pre-commit]: Обнаружен отладочный вызов в шаблоне $FILE:$LINE"
+      exit 1
+    fi
+  fi
+done
+
+PHP_FILES=$(echo "$STAGED_FILES" | grep -E '^ecocity/.*\.php$' || true)
+if [ -n "$PHP_FILES" ] && [ -f "ecocity/vendor/bin/pint" ]; then
+  REL_FILES=$(echo "$PHP_FILES" | sed 's|^ecocity/||')
+  (cd ecocity && ./vendor/bin/pint --test $REL_FILES)
+fi

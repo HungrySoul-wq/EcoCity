@@ -1,0 +1,117 @@
+.hero-section {
+    background: linear-gradient(135deg, var(--color-green-dark) 0%, var(--color-green-deep) 100%);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    color: #ffffff;
+}
+
+.hero-lead {
+    font-size: 1.08rem;
+    color: #e6f4ea;
+    margin-bottom: 1.25rem;
+}
+
+.hero-image {
+    border-radius: var(--radius-md);
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+}
+
+.section-block {
+    margin-bottom: 2.5rem;
+}
+
+.mint-panel {
+    background-color: var(--color-mint);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+}
+
+.cta-banner {
+    background-color: var(--color-green-dark);
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.cta-banner h2 {
+    color: #ffffff;
+}
+
+.steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+}
+
+.step-item {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+}
+
+.step-number {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background-color: var(--color-green-deep);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.event-detail-hero {
+    width: 100%;
+    max-height: 440px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: 1.25rem;
+}
+
+.auth-card {
+    max-width: 520px;
+    margin: 1rem auto;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.notification-item.is-unread {
+    border-left: 5px solid var(--color-green-deep);
+    background-color: var(--color-mint-soft);
+}
