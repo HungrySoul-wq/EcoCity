@@ -6,7 +6,7 @@ use App\Support\DateTimeHelper;
 use App\Support\PhoneHelper;
 use App\Support\TeamNameNormalizer;
 use Carbon\Carbon;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class HelpersTest extends TestCase
 {
