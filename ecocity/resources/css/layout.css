@@ -1,0 +1,217 @@
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.main-content {
+    flex: 1 0 auto;
+    padding: 1.5rem 0 3rem;
+}
+
+.site-header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 68px;
+}
+
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--color-green-dark);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.brand-logo {
+    height: 36px;
+    width: auto;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--color-text);
+}
+
+.nav-link:hover {
+    background-color: var(--color-mint);
+    color: var(--color-green-dark);
+}
+
+.nav-link[aria-current="page"] {
+    background-color: var(--color-green-deep);
+    color: #ffffff;
+}
+
+.nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background-color: var(--color-yellow);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.nav-logout-form {
+    display: inline;
+    margin: 0;
+}
+
+.nav-logout-btn {
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.4rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.nav-logout-btn:hover {
+    background-color: var(--color-red-soft);
+    border-color: var(--color-red);
+    color: var(--color-red);
+}
+
+.mobile-nav {
+    display: none;
+    position: relative;
+}
+
+.mobile-nav summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    color: var(--color-green-dark);
+    background-color: var(--color-mint-soft);
+}
+
+.mobile-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-nav-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 68px;
+    background: var(--color-surface);
+    border-bottom: 2px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    padding: 1rem;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    z-index: 60;
+}
+
+.mobile-nav-panel .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.mobile-nav-panel .nav-link,
+.mobile-nav-panel .nav-logout-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem;
+}
+
+.site-footer {
+    background-color: var(--color-green-dark);
+    color: #e6f2ea;
+    padding: 2.5rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-heading {
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.footer-list a {
+    color: #d6ecdd;
+    text-decoration: none;
+}
+
+.footer-list a:hover {
+    color: var(--color-yellow);
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: #c5dfd0;
+}
