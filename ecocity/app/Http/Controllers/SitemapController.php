@@ -19,7 +19,7 @@ class SitemapController extends Controller
             ->orderByDesc('updated_at')
             ->get(['id', 'updated_at']);
 
-        $xml = response()->view('public.sitemap', compact('events', 'teams'))->render();
+        $xml = response()->view('public.sitemap', compact('events', 'teams'));
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
